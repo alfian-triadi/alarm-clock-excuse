@@ -3,7 +3,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "In my defense, you set me for 7, snoozed me at 7:09 in your dreams, and I simply honored the only instruction you ever follow.";
 
-if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+const trimmed = LINE.trim();
+if (trimmed.length < 1 || trimmed.length > 200 || trimmed.includes("\n")) {
   throw new Error("entry line must be a single line of 1-200 characters");
 }
 
